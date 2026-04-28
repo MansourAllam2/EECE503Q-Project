@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopCloud Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ShopCloud Admin</h1>
+      <p>Private inventory and order management demo</p>
+    </div>
+    <nav>
+      <a href="/">Store</a>
+      <a href="/admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card stack">
+      <h2 class="section-title">Admin login</h2>
+      <p class="muted">Default: admin@shopcloud.local / Admin123!</p>
+      <div class="grid">
+        <input id="adminEmail" value="admin@shopcloud.local" />
+        <input id="adminPassword" value="Admin123!" type="password" />
+      </div>
+      <button id="adminLoginBtn">Login as admin</button>
+      <div id="message"></div>
+    </section>
+
+    <section id="dashboard" style="display:none">
+      <h2 class="section-title">Dashboard</h2>
+      <div id="summary" class="grid"></div>
+    </section>
+
+    <section id="productSection" class="card stack" style="display:none">
+      <h2 class="section-title">Create product</h2>
+      <div class="grid">
+        <input id="sku" placeholder="SKU" />
+        <input id="name" placeholder="Name" />
+        <input id="category" placeholder="Category" />
+        <input id="price" placeholder="Price in dollars" type="number" step="0.01" />
+        <input id="stock" placeholder="Stock" type="number" />
+        <input id="imageUrl" placeholder="Image URL" />
+      </div>
+      <textarea id="description" placeholder="Description"></textarea>
+      <button id="createProductBtn">Create product</button>
+    </section>
+
+    <section id="inventorySection" style="display:none">
+      <h2 class="section-title">Inventory</h2>
+      <div id="products"></div>
+    </section>
+
+    <section id="ordersSection" style="display:none">
+      <h2 class="section-title">Orders</h2>
+      <div id="orders"></div>
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

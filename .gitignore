@@ -1,0 +1,6 @@
+.env
+node_modules/
+invoices/
+.DS_Store
+npm-debug.log*
+coverage/

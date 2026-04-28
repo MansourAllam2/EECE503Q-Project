@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopCloud</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ShopCloud</h1>
+      <p>Public customer storefront demo</p>
+    </div>
+    <nav>
+      <a href="/">Store</a>
+      <a href="/admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="row">
+        <div>
+          <h2 class="section-title">Customer account</h2>
+          <p class="muted" id="userStatus">Not logged in</p>
+        </div>
+        <button class="secondary" id="logoutBtn">Logout</button>
+      </div>
+      <div class="grid">
+        <div class="stack">
+          <h3>Register</h3>
+          <input id="registerName" placeholder="Name" />
+          <input id="registerEmail" placeholder="Email" />
+          <input id="registerPassword" placeholder="Password" type="password" />
+          <button id="registerBtn">Register</button>
+        </div>
+        <div class="stack">
+          <h3>Login</h3>
+          <input id="loginEmail" placeholder="Email" />
+          <input id="loginPassword" placeholder="Password" type="password" />
+          <button id="loginBtn">Login</button>
+        </div>
+      </div>
+      <div id="message"></div>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2 class="section-title">Products</h2>
+        <input id="searchInput" placeholder="Search products..." style="max-width: 320px" />
+      </div>
+      <div id="products" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2 class="section-title">Cart</h2>
+        <button class="danger" id="clearCartBtn">Clear cart</button>
+      </div>
+      <div id="cart" class="stack"></div>
+      <div class="stack" style="margin-top: 16px">
+        <input id="shippingAddress" placeholder="Shipping address" value="Beirut, Lebanon" />
+        <button class="success" id="checkoutBtn">Checkout</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
