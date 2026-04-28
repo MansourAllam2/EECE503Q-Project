@@ -1,0 +1,38 @@
+# Replace IMAGE_URI with the matching ECR image URI for each service.
+# Apply one Deployment + Service per microservice.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalog
+  template:
+    metadata:
+      labels:
+        app: catalog
+    spec:
+      containers:
+        - name: catalog
+          image: IMAGE_URI
+          command: ["npm", "run", "start:catalog"]
+          ports:
+            - containerPort: 3001
+          envFrom:
+            - configMapRef:
+                name: shopcloud-config
+            - secretRef:
+                name: shopcloud-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog
+spec:
+  selector:
+    app: catalog
+  ports:
+    - port: 3001
+      targetPort: 3001

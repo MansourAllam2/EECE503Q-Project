@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopCloud Storefront</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-block">
+      <div class="logo-mark">SC</div>
+      <div>
+        <h1>ShopCloud</h1>
+        <p>Cloud-native e-commerce demo for EECE 503Q</p>
+      </div>
+    </div>
+    <nav>
+      <a href="/">Store</a>
+      <a href="/admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero card gradient-card">
+      <div class="hero-copy">
+        <span class="eyebrow">Public customer path</span>
+        <h2>Buy tech products through a microservices storefront.</h2>
+        <p>
+          This local demo maps to Route 53, CloudFront, WAF, a public Application Load Balancer,
+          EKS customer services, RDS PostgreSQL, Redis, and an async invoice pipeline.
+        </p>
+        <div class="pipeline">
+          <span>Customer</span><span>Gateway</span><span>Catalog</span><span>Cart</span><span>Checkout</span><span>Invoice Queue</span>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <p class="muted-light">Session</p>
+        <h3 id="userStatus">Not logged in</h3>
+        <p class="muted-light" id="cartStatus">Cart not loaded</p>
+        <button class="secondary-light" id="logoutBtn">Logout</button>
+      </div>
+    </section>
+
+    <section class="layout-2">
+      <aside class="card stack sticky-card">
+        <div>
+          <h2 class="section-title">Account</h2>
+          <p class="muted">Create a customer account or log in before adding items to the cart.</p>
+        </div>
+
+        <details open>
+          <summary>Register</summary>
+          <div class="stack form-space">
+            <input id="registerName" placeholder="Name" autocomplete="name" />
+            <input id="registerEmail" placeholder="Email" autocomplete="email" />
+            <input id="registerPassword" placeholder="Password" type="password" autocomplete="new-password" />
+            <button id="registerBtn">Register</button>
+          </div>
+        </details>
+
+        <details open>
+          <summary>Login</summary>
+          <div class="stack form-space">
+            <input id="loginEmail" placeholder="Email" autocomplete="email" />
+            <input id="loginPassword" placeholder="Password" type="password" autocomplete="current-password" />
+            <button id="loginBtn">Login</button>
+          </div>
+        </details>
+
+        <div id="message"></div>
+      </aside>
+
+      <section class="stack">
+        <div class="card stack">
+          <div class="row">
+            <div>
+              <h2 class="section-title">Product catalog</h2>
+              <p class="muted">Search, filter, sort, and add products to the Redis-backed cart.</p>
+            </div>
+            <span class="badge" id="productCount">0 products</span>
+          </div>
+
+          <div class="toolbar">
+            <input id="searchInput" placeholder="Search by product, SKU, category..." />
+            <select id="categoryFilter"><option value="">All categories</option></select>
+            <select id="sortSelect">
+              <option value="newest">Newest</option>
+              <option value="name">Name A-Z</option>
+              <option value="price-asc">Price low to high</option>
+              <option value="price-desc">Price high to low</option>
+              <option value="stock-asc">Lowest stock first</option>
+            </select>
+            <label class="inline-check"><input id="inStockOnly" type="checkbox" /> In stock only</label>
+          </div>
+        </div>
+
+        <div id="products" class="product-grid"></div>
+      </section>
+    </section>
+
+    <section class="layout-2 reverse-on-mobile">
+      <section class="card stack">
+        <div class="row">
+          <div>
+            <h2 class="section-title">Cart & checkout</h2>
+            <p class="muted">Checkout validates stock in PostgreSQL, creates the order, clears the cart, and queues an invoice event.</p>
+          </div>
+          <button class="danger" id="clearCartBtn">Clear cart</button>
+        </div>
+        <div id="cart" class="stack"></div>
+        <div class="checkout-box stack">
+          <label>Shipping address</label>
+          <input id="shippingAddress" placeholder="Shipping address" value="Beirut, Lebanon" />
+          <button class="success" id="checkoutBtn">Confirm checkout</button>
+        </div>
+      </section>
+
+      <section class="card stack">
+        <div class="row">
+          <div>
+            <h2 class="section-title">My orders</h2>
+            <p class="muted">Shows the customer order history from the checkout service.</p>
+          </div>
+          <button class="secondary" id="refreshOrdersBtn">Refresh</button>
+        </div>
+        <div id="orders" class="stack"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
